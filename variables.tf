@@ -18,6 +18,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.portal_dashboard_lookup : (
+        v.name == null || ((length(v.name) >= 0 && length(v.name) <= 160) && (can(regex("^[-\\w]+$", v.name))))
+      )
+    ])
+    error_message = "all of: must be between 0 and 160 characters; may only contain alphanumeric and hyphen characters"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.portal_dashboard_lookup : (
         v.display_name == null || (length(v.display_name) > 0)
       )
     ])
@@ -47,6 +55,13 @@ EOT
     ])
     error_message = "[from resourcegroups.ValidateName: invalid when len(value) == 0]"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.portal_dashboard_lookup : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
 }
 
