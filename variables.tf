@@ -7,6 +7,8 @@ Optional:
     - dashboard_properties
     - display_name
     - name
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -14,6 +16,9 @@ EOT
     dashboard_properties = optional(string)
     display_name         = optional(string)
     name                 = optional(string)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
